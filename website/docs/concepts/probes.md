@@ -603,7 +603,7 @@ This section describes the different fields of the litmus probes and the possibl
 </tr>
 </table>
 
-### HTTPProbeInput
+### HTTPProbeInputs
 
 <table>
 <tr>
@@ -906,7 +906,7 @@ This section describes the different fields of the litmus probes and the possibl
 </tr>
 </table>
 
-### Runproperties
+### RunProperties
 
 <table>
 <tr>

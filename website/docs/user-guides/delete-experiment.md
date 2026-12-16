@@ -38,4 +38,4 @@ As stated above, the runs have been removed as well.
 
 ## Learn more
 
-- [schedule a chaos experiment](schedule-experiment.md)
+- [Schedule a chaos experiment](schedule-experiment.md)

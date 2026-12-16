@@ -62,7 +62,7 @@ http://172.17.0.3:30385/
 Here `172.17.0.3` is the node's IP and `30385` is the frontend service port. If you're using a LoadBalancer service, use the load balancer IP and the port in the following manner: `<LoadBalancerIP>:<PORT>`
 :::
 
-You should be able to see the login page of ChaosCenter. The default credentials are following:
+You should be able to see the login page of ChaosCenter. The default credentials are as follows:
 
 ```yaml
 Username: admin

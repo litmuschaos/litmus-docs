@@ -33,7 +33,7 @@ In the Experiment Overview, enter the experiment Name and optional Description a
 In **Select a Chaos Infrastructure**, select the infrastructure where the target resources reside, and then click **Apply**.
 
 <figure>
-<img src={require('../assets/user-guides/injecting-fault/schedule-workflow/new-experiment-infra-select.png').default} alt="Selecting an Chaos Infrastructure " />
+<img src={require('../assets/user-guides/injecting-fault/schedule-workflow/new-experiment-infra-select.png').default} alt="Selecting a Chaos Infrastructure" />
 </figure>
 
 After Selecting the chaos Infrastructure , you can continue by clicking on **Next** button. This takes you to the Experiment Builder tab, where you can choose how to start building your experiment.
@@ -41,7 +41,7 @@ After Selecting the chaos Infrastructure , you can continue by clicking on **Nex
 ## 3. Choose you want to build your chaos experiment
 
 <figure>
-<img src={require('../assets/user-guides/injecting-fault/schedule-workflow/new-experiment-choose-method.png').default} alt="Choosing a method " />
+<img src={require('../assets/user-guides/injecting-fault/schedule-workflow/new-experiment-choose-method.png').default} alt="Choosing a method" />
 </figure>
 
 Select how you want to build the experiment. The options, explained later, are:
@@ -111,7 +111,7 @@ a. Upload an experiment manifest YAML file to create the experiment.
 
 You can edit the experiment to update the existing faults or add more of them.
 
-## 4. Save the experiment.
+## 4. Save the experiment
 
 <figure>
 <img src={require('../assets/user-guides/injecting-fault/schedule-workflow/chaos-experiment-save.png').default} alt="chaos-experiment-save" />
@@ -155,6 +155,6 @@ Specifies the tolerations that must be satisfied by a tainted node to be able to
 
 ## Learn more
 
-- [Observe Chaos Scenario ](observe-experiment.md)
+- [Observe Chaos Scenario](observe-experiment.md)
 - [Edit Schedule](edit-schedule.md)
 - [Save Chaos Scenarios as a Template](save-as-template.md)

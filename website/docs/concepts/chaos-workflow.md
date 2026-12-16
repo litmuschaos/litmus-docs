@@ -412,7 +412,7 @@ This means the chaos experiment will be executed at the 10th minute of every hou
 A chaos experiment can be changed into Cron Chaos Experiment from the ChaosCenter.
 While scheduling a chaos experiment, in the `Schedule` step, there are few options as part of Recurring Schedules. These include:
 
-- Every hour
+- Every Hour
 - Every Day
 - Every Week
 - Every Month

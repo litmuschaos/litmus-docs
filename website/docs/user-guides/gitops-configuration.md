@@ -37,7 +37,7 @@ GitOps enables you to configure a single source of truth for your chaos experime
   <img src={require('../assets/user-guides/gitops/gitops-config.png').default} width="800" />
   <br/><br/>
 - You can allow access of your repository either through an access token or through an SSH key.
-- In the case of the SSH key, click the button **Generate New SSH Key** and just copy the key and paste it in the **Deploy Keys** Tab inside **Settings** in your Git - repository. Click on the allow write access checkbox, and then on the **Add key** button.
+- In the case of the SSH key, click the button **Generate New SSH Key** and just copy the key and paste it in the **Deploy Keys** tab inside **Settings** in your Git - repository. Click on the allow write access checkbox, and then on the **Add key** button.
 - Go back to the portal and click on the **Save** button. A snackbar will pop up showing, **Successfully updated GitOps!** message.
 - Some metadata will be pushed to your repository, that is the ID of your project.
 - Now whenever you schedule a chaos experiment, it will automatically be pushed to your repository, and that repository will be the single source of truth.
