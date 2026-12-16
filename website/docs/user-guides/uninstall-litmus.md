@@ -10,7 +10,7 @@ sidebar_label: Uninstall Litmus
 
 To disconnect the [Chaos Infrastructure](../getting-started/resources.md#chaosagents) connected to the [ChaosCenter](../getting-started/resources.md#chaoscenter), follow these steps -
 
-1. Remove the ChaosEngines of the respective Chaos Infrastructure
+1. Remove the ChaosEngines of the respective Chaos Infrastructure:
 
 ```bash
 kubectl delete chaosengine <CHAOSENGINE_NAMEs> --all -<INFRA_NAMESPACE>
@@ -47,7 +47,7 @@ kubectl delete eventtrackerpolicies -n <INFRA_NAMESPACE>
 
 ```bash
 kubectl delete chaosengine,chaosexperiments,chaosresults --all <INFRA_NAMESPACE>
-kubectl delete workflows cronworflows --all <INFRA_NAMESPACE>
+kubectl delete workflows cronworkflows --all <INFRA_NAMESPACE>
 kubectl delete eventtrackerpolicies -n <INFRA_NAMESPACE>
 ```
 

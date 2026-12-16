@@ -42,7 +42,7 @@ We suggest using ingress, so that if the endpoint IP changes, then it won't affe
 
 ## Chaos Experiment
 
-### In the logs of Helper pod, I am getting this error ` Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?`
+### In the logs of Helper pod, I am getting this error `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?`
 
 You need to Provide the correct socket path. By default in Portal `CONTAINER_RUNTIME` is set to `docker`,
 If Your container runtime is `containerd` then you have to change the `CONTAINER_RUNTIME` to `containerd` and `SOCKET_PATH` to `/var/run/containerd/containerd.sock`.
@@ -95,7 +95,7 @@ kubectl cp <location to chaos-fault/hub directory> <namespace>/<litmusportal-ser
 Example:
 
 ```
-kubectl cp /home/amitkrdas/Chaos-Charts/chaos-charts/  litmus/litmusportal-server-6df9c5895d-57xx7:/tmp/version/686c1da2-da9c-4029-9c6a-528a9455a3b3/"Litmus ChaosHub" -c graphql-server
+kubectl cp /home/amitkrdas/Chaos-Charts/chaos-charts/ litmus/litmusportal-server-6df9c5895d-57xx7:/tmp/version/686c1da2-da9c-4029-9c6a-528a9455a3b3/"Litmus ChaosHub" -c graphql-server
 ```
 
 - Step 4: Once the chaos faults directory is copied, refresh the ChaosHub page in ChaosCenter.

@@ -138,7 +138,7 @@ Mongo Values
 auth:
   enabled: true
   rootPassword: "1234"
-  # -- existingSecret Existing secret with MongoDB(&reg;) credentials (keys: `mongodb-passwords`, `mongodb-root-password`, `mongodb-metrics-password`, ` mongodb-replica-set-key`)
+  # -- existingSecret Existing secret with MongoDB(&reg;) credentials (keys: `mongodb-passwords`, `mongodb-root-password`, `mongodb-metrics-password`, `mongodb-replica-set-key`)
   existingSecret: ""
 architecture: replicaset
 replicaCount: 3

@@ -14,7 +14,7 @@ The concept of **Projects** is discussed [here](../concepts/projects.md) and wil
 
 ## Steps
 
-### 1. Go to **Account setting**
+### 1. Go to **Account settings**
 
 Go to the **Overview** section of settings and scroll to the **Your Projects** section:
 

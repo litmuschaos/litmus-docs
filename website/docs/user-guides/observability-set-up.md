@@ -6,7 +6,7 @@ sidebar_label: Setup Observability
 
 ---
 
-Overview Tab helps you to manage your connected data sources and dashboards, all while making it easier to view and analyze your chaos scenarios. The overview tab is split into 3 parts -
+Overview Tab helps you to manage your connected data sources and dashboards, all while making it easier to view and analyze your chaos scenarios. The Overview tab is split into 3 parts:
 
 - Data Sources
 - Application Dashboards
