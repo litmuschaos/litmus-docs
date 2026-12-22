@@ -13,7 +13,7 @@ To disconnect the [Chaos Infrastructure](../getting-started/resources.md#chaosag
 1. Remove the ChaosEngines of the respective Chaos Infrastructure
 
 ```bash
-kubectl delete chaosengine <CHAOSENGINE_NAMEs> --all -<INFRA_NAMESPACE>
+kubectl delete chaosengine --all -n <INFRA_NAMESPACE>
 ```
 
 :::note
@@ -40,15 +40,15 @@ kubectl delete chaosexperiments <CHAOSEXPERIMENTS_NAMEs> -n <INFRA_NAMESPACE>
 kubectl delete chaosresults <CHAOSRESULTS_NAMEs> -n <INFRA_NAMESPACE>
 kubectl delete workflows <WORKFLOW_NAMEs> -n <INFRA_NAMESPACE>
 kubectl delete cronworkflows <CRONWORKFLOW_NAMEs> -n <INFRA_NAMESPACE>
-kubectl delete eventtrackerpolicies -n <INFRA_NAMESPACE>
+kubectl delete eventtrackerpolicies <EVENTTRACKERPOLICY_NAMEs> -n <INFRA_NAMESPACE>
 ```
 
 - To remove all CRs
 
 ```bash
-kubectl delete chaosengine,chaosexperiments,chaosresults --all <INFRA_NAMESPACE>
-kubectl delete workflows cronworflows --all <INFRA_NAMESPACE>
-kubectl delete eventtrackerpolicies -n <INFRA_NAMESPACE>
+kubectl delete chaosengine,chaosexperiments,chaosresults --all -n <INFRA_NAMESPACE>
+kubectl delete workflows,cronworkflows --all -n <INFRA_NAMESPACE>
+kubectl delete eventtrackerpolicies --all -n <INFRA_NAMESPACE>
 ```
 
 ### Delete the Deployments
@@ -61,8 +61,12 @@ kubectl delete deployment chaos-operator-ce event-tracker workflow-controller ch
 
 ### Removing Service Account, Role Bindings and Roles
 
+:::caution
+This deletes every ServiceAccount, RoleBinding and Role in the namespace, including those Litmus did not create.
+:::
+
 ```bash
-kubectl delete sa rolebindings role --all -n <NAMESPACE>
+kubectl delete sa,rolebindings,role --all -n <NAMESPACE>
 ```
 
 ---
