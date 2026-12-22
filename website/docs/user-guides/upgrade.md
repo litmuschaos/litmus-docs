@@ -27,10 +27,10 @@ To upgrade your Chaos Delegate, you can follow these steps:
 
 <img src={require('../assets/user-guides/upgrade/upgrade-agent.png').default} width="800" />
 
-Alternatively you can run the following command using litmusctl in the cluster containing the chaos delegate by providing `<CLUSTER_ID>` and `<PROJECT_ID>`.
+Alternatively you can run the following command using litmusctl in the cluster containing the chaos delegate by providing `<CHAOS_INFRA_ID>` and `<PROJECT_ID>`.
 
 ```
-litmusctl upgrade agent --cluster-id="<CLUSTER_ID>" --project-id="<PROJECT_ID>"
+litmusctl upgrade chaos-infra --chaos-infra-id="<CHAOS_INFRA_ID>" --project-id="<PROJECT_ID>"
 ```
 
-> Note: v0.7.0 of [litmusctl](https://github.com/litmuschaos/litmusctl/blob/master/README.md) is required.
+> Note: v1.0.0 or later of [litmusctl](https://github.com/litmuschaos/litmusctl/blob/master/README.md) is required.
