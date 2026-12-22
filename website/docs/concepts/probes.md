@@ -66,7 +66,6 @@ probe:
     httpProbe/inputs:
       url: '<url>'
       insecureSkipVerify: false
-      responseTimeout: <value> # in milli seconds
       method:
         get:
           criteria: == # supports == & != and oneof operations
@@ -648,29 +647,6 @@ This section describes the different fields of the litmus probes and the possibl
 <tr>
   <th>Notes</th>
   <td>The <code>.httpProbe/inputs.insecureSkipVerify</code> contains flag to skip certificate checks.</td>
-</tr>
-</table>
-
-<table>
-<tr>
-  <th>Field</th>
-  <td><code>.httpProbe/inputs.responseTimeout</code></td>
-</tr>
-<tr>
-  <th>Description</th>
-  <td>Flag to hold the flag to response timeout for the httpProbe</td>
-</tr>
-<tr>
-  <th>Type</th>
-  <td>Optional</td>
-</tr>
-<tr>
-  <th>Range</th>
-  <td> n/a <code>type: integer</code></td>
-</tr>
-<tr>
-  <th>Notes</th>
-  <td>The <code>.httpProbe/inputs.responseTimeout</code> contains flag to provide the response timeout for the http Get/Post request.</td>
 </tr>
 </table>
 
