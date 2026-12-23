@@ -38,7 +38,7 @@ In the above architecture, the Event-tracker pod tracks the Web App continuously
 The event-tracker is not tracking all the applications, you need to annotate the particular application:
 
 - `litmuschaos.io/gitops=true` , to enable the GitOps.
-- `litmuschaos.io/workflow="WORKFLOW-ID"`, where `WORKFLOW-ID` is chaos experiment identity which will be subscribed by the target application deployment and it is present in the chaos experiment label.
+- `litmuschaos.io/experimentId="EXPERIMENT-ID"`, where `EXPERIMENT-ID` is chaos experiment identity which will be subscribed by the target application deployment and it is present in the chaos experiment label.
 
 GitOps is by default disabled for the projects created in Litmus, but it can be enabled and configured from the `GitOps` tab in `Settings` in ChaosCenter.
 
