@@ -232,7 +232,7 @@ Events:
 
 ## Probe Chaining
 
-Probe chaining enables reuse of probe a result represented by the template function `{{ .<probeName>.probeArtifact.Register}})` in subsequent "downstream" probes defined in the ChaosEngine. Note that the order of execution of probes in the fault depends purely on the order in which they are defined in the ChaosEngine.
+Probe chaining enables reuse of a probe result represented by the template function `{{ .<probeName>.ProbeArtifacts.Register }}` in subsequent "downstream" probes defined in the ChaosEngine. Note that the order of execution of probes in the fault depends purely on the order in which they are defined in the ChaosEngine.
 
 Probe chaining is currently supported only for `cmdProbes`.
 
@@ -244,9 +244,8 @@ probe:
       command: '<command>'
       comparator:
         type: 'string'
-        criteria: 'equals'
+        criteria: 'equal'
         value: '<value-for-criteria-match>'
-      source: 'inline'
     mode: 'SOT'
     runProperties:
       probeTimeout: 5s
@@ -256,12 +255,11 @@ probe:
     type: 'cmdProbe'
     cmdProbe/inputs:
       ## probe1's result being used as one of the args in probe2
-      command: '<commmand> {{ .probe1.ProbeArtifacts.Register }} <arg2>'
+      command: '<command> {{ .probe1.ProbeArtifacts.Register }} <arg2>'
       comparator:
         type: 'string'
-        criteria: 'equals'
+        criteria: 'equal'
         value: '<value-for-criteria-match>'
-      source: 'inline'
     mode: 'SOT'
     runProperties:
       probeTimeout: 5s
