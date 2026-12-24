@@ -70,8 +70,8 @@ litmusctl connect chaos-infra
 - `--environment-id`: Specify the environment ID
 - `--non-interactive`: Enable non-interactive mode (all required information must be provided via flags)
 - `--installation-mode`: Installation mode (`cluster` or `namespace`)
-- `--chaos-infra-name`: Name for the chaos infrastructure
-- `--chaos-infra-description`: Description for the chaos infrastructure
+- `--name`: Name for the chaos infrastructure
+- `--description`: Description for the chaos infrastructure
 - `--platform-name`: Platform name (AWS, GKE, Openshift, Rancher, Others)
 - `--namespace`: Kubernetes namespace for installation
 - `--service-account`: Service account name
@@ -83,7 +83,7 @@ litmusctl connect chaos-infra
 litmusctl connect chaos-infra \
   --project-id="<project-id>" \
   --environment-id="<environment-id>" \
-  --chaos-infra-name="my-chaos-infra" \
+  --name="my-chaos-infra" \
   --installation-mode="cluster" \
   --non-interactive
 ```
@@ -247,7 +247,7 @@ Use the `--non-interactive` flag along with all required flags to run commands w
 litmusctl connect chaos-infra \
   --project-id="<project-id>" \
   --environment-id="<environment-id>" \
-  --chaos-infra-name="my-infra" \
+  --name="my-infra" \
   --non-interactive
 ```
 
@@ -326,7 +326,7 @@ litmusctl get projects
 litmusctl connect chaos-infra \
   --project-id="50addd40-8767-448c-a91a-5071543a2d8e" \
   --environment-id="prod-env" \
-  --chaos-infra-name="prod-cluster-1" \
+  --name="prod-cluster-1" \
   --installation-mode="cluster" \
   --platform-name="GKE" \
   --namespace="litmus" \
