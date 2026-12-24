@@ -66,7 +66,7 @@ litmusctl save chaos-experiment -f custom-litmus-experiment.yaml --project-id "<
 You can run a previously created experiment by ID:
 
 ```shell
-litmusctl run chaos-experiment --project-id "<project-id>" --chaos-experiment-id "<experiment-id>"
+litmusctl run chaos-experiment --project-id "<project-id>" --experiment-id "<experiment-id>"
 ```
 
 If the command prompts for values, provide the requested `project-id` and `experiment-id`.
