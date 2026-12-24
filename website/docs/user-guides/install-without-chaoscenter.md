@@ -62,10 +62,11 @@ helm install chaos-core litmuschaos/litmus-core \
 Useful options (see chart values for the full list):
 
 ```bash
-# Namespace-scoped operator (when you do not want cluster-wide watch)
+# Namespace-scoped operator (when you do not want cluster-wide watch).
+# It watches only its own namespace, so install it where your ChaosEngines live.
 helm install chaos-core litmuschaos/litmus-core \
-  --namespace litmus \
-  --set operatorMode=namespace
+  --namespace <app-namespace> \
+  --set operatorMode=namespaced
 
 # Enable chaos-exporter
 helm install chaos-core litmuschaos/litmus-core \
@@ -124,17 +125,34 @@ For composing multi-step Argo workflows outside the portal, see
 ### Minimal CI pattern
 
 ```bash
+set -e
+
 # prune: install infra once per cluster (pipeline or bootstrap job)
 helm upgrade --install chaos-core litmuschaos/litmus-core -n litmus --create-namespace
 
-# each pipeline run: apply fault + engine manifests from git
+# each pipeline run starts from a new engine: a completed one that is re-applied
+# right away can end as completed again without running anything
+kubectl delete chaosengine my-engine -n demo --ignore-not-found \
+  --cascade=foreground --timeout=120s
+
+# apply fault + engine manifests from git
 kubectl apply -f experiments/
-kubectl wait --for=condition=Complete chaosengine/my-engine -n demo --timeout=300s || true
+
+# wait until the run has ended (this does not tell whether it passed)
+kubectl wait --for=jsonpath='{.status.engineStatus}'=completed \
+  chaosengine/my-engine -n demo --timeout=300s
 kubectl get chaosresult -n demo
+
+# fail the job unless the verdict is Pass (engine with a single experiment)
+test "$(kubectl get chaosengine my-engine -n demo \
+  -o jsonpath='{.status.experiments[0].verdict}')" = "Pass"
 ```
 
-Exact `ChaosEngine` status fields depend on the chart/CRD version; assert on the
-conditions your version exposes, or on the companion `ChaosResult`.
+`engineStatus: completed` only means that the run has ended. Pass or fail is the
+experiment's `verdict`, which is also on the companion `ChaosResult` under
+`.status.experimentStatus.verdict`. `ChaosEngine` does not report
+`status.conditions`, so `kubectl wait --for=condition=...` cannot be used with
+it. `--for=jsonpath` needs kubectl 1.23 or newer.
 
 ## How this differs from ChaosCenter installs
 
