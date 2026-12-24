@@ -162,7 +162,7 @@ You will be prompted for the Project ID. Returns infrastructure ID, name, and st
 
 **Get Chaos Environments**
 ```bash
-litmusctl get chaos-environment
+litmusctl get chaos-environments
 ```
 Lists chaos environments with their IDs, names, types, and timestamps.
 

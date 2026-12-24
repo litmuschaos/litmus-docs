@@ -159,7 +159,7 @@ PROJECT ID                                PROJECT NAME       CREATEDAT
 List all environments within a project.
 
 ```bash
-litmusctl list chaos-environments --project-id=""
+litmusctl get chaos-environments --project-id=""
 ```
 
 **Example:**
@@ -213,7 +213,7 @@ Chaos Infrastructure successfully disconnected.
 Get all Chaos Experiments in a project.
 
 ```bash
-litmusctl get chaos-experiment --project-id=""
+litmusctl get chaos-experiments --project-id=""
 ```
 
 ### Describe a Chaos Experiment
