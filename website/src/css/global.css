@@ -47,12 +47,19 @@
   color: var(--ifm-litmus-light);
 }
 
-.navbar__link,
+.navbar__link {
+  color: #1b1f24;
+}
+
 .navbar__link:hover {
   color: #1b1f24;
 }
 
 [data-theme='dark'] .navbar__link {
+  color: white;
+}
+
+[data-theme='dark'] .navbar__link:hover {
   color: white;
 }
 
