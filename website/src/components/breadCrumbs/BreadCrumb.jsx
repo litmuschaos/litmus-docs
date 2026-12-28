@@ -1,3 +1,4 @@
+
 import BrowserOnly from '@docusaurus/BrowserOnly'
 import * as React from 'react'
 import { Link } from 'react-router-dom'
@@ -23,40 +24,36 @@ const Breadcrumb = () => {
           }, [])
         }}
       </BrowserOnly>
-      <div>
+
+      <div className="breadcrumb">
         {pathname.map((path, i) => {
           if (path) {
             intermediateRoutes += path !== 'Litmus Docs' ? path : ''
             const link = (
-              <>
+              <React.Fragment key={`${path}-${i}`}>
                 {i < pathname.length - 1 ? (
                   <>
                     <Link
-                      key={path}
-                      style={{ color: '#6f6f6f' }}
-                      to={{
-                        pathname: intermediateRoutes
-                      }}>
+                      className="breadcrumb__link"
+                      to={{ pathname: intermediateRoutes }}>
                       {capitalize(decodeURI(path))}
                     </Link>
-                    <span className="arrow">{'>'}</span>
+                    <span className="breadcrumb__separator">{'>'}</span>
                   </>
                 ) : (
                   <Link
-                    key={path}
-                    style={{ color: '#042a2b' }}
-                    to={{
-                      pathname: intermediateRoutes
-                    }}>
+                    className="breadcrumb__link breadcrumb__link--current"
+                    to={{ pathname: intermediateRoutes }}>
                     {capitalize(decodeURI(path))}
                   </Link>
                 )}
-              </>
+              </React.Fragment>
             )
             intermediateRoutes += '/'
             return link
           }
-          return ''
+
+          return null
         })}
       </div>
     </>
