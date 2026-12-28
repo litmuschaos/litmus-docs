@@ -1,9 +1,18 @@
-.link {
-  color: #6f6f6f;
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.arrow {
-  color: #6f6f6f;
-  margin: 0 0.5rem;
+.breadcrumb__link {
+  color: var(--ifm-color-emphasis-700);
 }
-/*# sourceMappingURL=breadcrumb.css.map */
+
+.breadcrumb__link--current {
+  color: var(--ifm-font-color-base);
+}
+
+.breadcrumb__separator {
+  color: var(--ifm-color-emphasis-600);
+}
